@@ -5,6 +5,10 @@ export const SITE_CONTACT = {
   address: 'Av. kaposo N°01; Lubumbashi, Haut-Katanga; RDC',
   addressShort: 'Av. kaposo N°01; Lubumbashi, Haut-Katanga; RDC',
   facebook: 'https://www.facebook.com/share/1LRhV9YXx8/',
-  /** Endpoint FormSubmit — envoie les demandes à SITE_CONTACT.email */
+  /**
+   * Endpoint FormSubmit AJAX.
+   * Après activation, remplacer l’email par le hash du dashboard FormSubmit
+   * (https://formsubmit.co) pour ne plus exposer l’adresse dans le JS public.
+   */
   formEndpoint: 'https://formsubmit.co/ajax/info@blessing-event.com',
 } as const;

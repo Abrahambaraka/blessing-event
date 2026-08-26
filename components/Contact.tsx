@@ -3,6 +3,27 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { SITE_CONTACT } from '../src/constants/contact';
 
+const EVENT_TYPES = [
+  'Mariage de Prestige',
+  'Sommet Institutionnel',
+  'Soirée de Gala',
+  'Lancement de Produit',
+  'Autre',
+] as const;
+
+const SUBMIT_TIMEOUT_MS = 15_000;
+const SUCCESS_RESET_MS = 8_000;
+
+type FormSubmitPayload = {
+  success?: boolean | string;
+  message?: string;
+};
+
+function isFormSubmitSuccess(data: FormSubmitPayload | null): boolean {
+  if (!data) return false;
+  return data.success === true || data.success === 'true';
+}
+
 const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -15,10 +36,27 @@ const Contact: React.FC = () => {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const eventType = formData.get('eventType');
-    const message = formData.get('message');
+    const honey = String(formData.get('_honey') ?? '').trim();
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const eventType = String(formData.get('eventType') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+
+    const markSuccess = () => {
+      setSubmitStatus('success');
+      form.reset();
+      window.setTimeout(() => setSubmitStatus('idle'), SUCCESS_RESET_MS);
+    };
+
+    // Honeypot : on simule un succès sans appeler l’API
+    if (honey) {
+      markSuccess();
+      setIsSubmitting(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
 
     try {
       const response = await fetch(SITE_CONTACT.formEndpoint, {
@@ -27,27 +65,36 @@ const Contact: React.FC = () => {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name,
           email,
           eventType,
           message,
-          _subject: `Demande de devis - ${eventType}`,
-          _captcha: 'false',
+          _subject: `Demande de devis - ${eventType} | Blessing Event`,
+          _replyto: email,
           _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error('FormSubmit error');
+      let data: FormSubmitPayload | null = null;
+      try {
+        data = (await response.json()) as FormSubmitPayload;
+      } catch {
+        data = null;
       }
 
-      setSubmitStatus('success');
-      form.reset();
-      setTimeout(() => setSubmitStatus('idle'), 8000);
+      if (!response.ok || !isFormSubmitSuccess(data)) {
+        throw new Error(data?.message || 'FormSubmit error');
+      }
+
+      markSuccess();
     } catch {
       setSubmitStatus('error');
     } finally {
+      window.clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };
@@ -106,8 +153,15 @@ const Contact: React.FC = () => {
 
           {/* Form Side */}
           <div className="p-6 md:p-12 lg:w-3/5">
-            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <form onSubmit={handleSubmit} className="relative space-y-4 md:space-y-6">
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px overflow-hidden"
+              />
               <div className="grid md:grid-cols-2 gap-4 md:gap-6">
                 <div>
                   <label htmlFor="name" className="block text-[10px] md:text-xs uppercase tracking-widest text-navy font-bold mb-2">Nom Complet</label>
@@ -117,6 +171,7 @@ const Contact: React.FC = () => {
                     name="name"
                     required
                     className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom" 
+                    autoComplete="name"
                     placeholder="John Doe" 
                   />
                 </div>
@@ -128,6 +183,7 @@ const Contact: React.FC = () => {
                     name="email"
                     required
                     className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom" 
+                    autoComplete="email"
                     placeholder="john@example.com" 
                   />
                 </div>
@@ -140,11 +196,11 @@ const Contact: React.FC = () => {
                   required
                   className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom"
                 >
-                  <option>Mariage de Prestige</option>
-                  <option>Sommet Institutionnel</option>
-                  <option>Soirée de Gala</option>
-                  <option>Lancement de Produit</option>
-                  <option>Autre</option>
+                  {EVENT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
