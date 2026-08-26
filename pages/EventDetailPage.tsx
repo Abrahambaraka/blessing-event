@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import TicketSelector from '../components/ticketing/TicketSelector';
-import { fetchEvent } from '../src/services/ticketingService';
+import { fetchEvent, subscribeToEvent } from '../src/services/ticketingService';
+import { getAvailableQuantity } from '../src/lib/fees';
 import { calculateOrderFees, formatPrice, getTicketCurrency } from '../src/lib/fees';
 import type { CartItem, Event, Participant } from '../src/types/ticketing';
 import VoteModal from '../src/components/ticketing/VoteModal';
@@ -20,11 +21,31 @@ const EventDetailPage: React.FC<EventDetailPageProps> = ({ eventSlug, onNavigate
   const [voteSuccess, setVoteSuccess] = useState('');
 
   useEffect(() => {
-    fetchEvent(eventSlug).then((data) => {
+    setLoading(true);
+    const unsubscribe = subscribeToEvent(eventSlug, (data) => {
       setEvent(data);
       setLoading(false);
     });
+    return unsubscribe;
   }, [eventSlug]);
+
+  useEffect(() => {
+    if (!event) return;
+    setCart((prev) => {
+      const next = prev
+        .map((item) => {
+          const tt = event.ticketTypes.find((t) => t.id === item.ticketTypeId);
+          if (!tt) return null;
+          const maxQty = getAvailableQuantity(tt);
+          if (maxQty === 0) return null;
+          return { ...item, quantity: Math.min(item.quantity, maxQty) };
+        })
+        .filter((item): item is CartItem => item !== null);
+      return next.length === prev.length && next.every((item, i) => item.quantity === prev[i]?.quantity)
+        ? prev
+        : next;
+    });
+  }, [event]);
 
   const handleVoteSuccess = () => {
     setVoteSuccess('Votre vote a été comptabilisé avec succès ! Merci de votre soutien.');

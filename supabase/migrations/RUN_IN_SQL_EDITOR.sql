@@ -229,3 +229,15 @@ end; $$;
 revoke all on function public.be_tickets_by_email(text) from public;
 grant execute on function public.be_tickets_by_email(text) to anon, authenticated;
 select public.be_tickets_by_email('test@example.com') as test_rpc;
+
+-- 013 — Realtime sur be_events (places restantes, votes, etc.)
+alter table public.be_events replica identity full;
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'be_events'
+  ) then
+    alter publication supabase_realtime add table public.be_events;
+  end if;
+end $$;

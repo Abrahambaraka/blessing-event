@@ -108,7 +108,14 @@ export async function fetchAllEvents(): Promise<Event[]> {
 }
 
 export function subscribeToEvents(callback: (events: Event[]) => void): () => void {
-  fetchAllEvents().then(callback);
+  if (isSupabaseEnabled) return sb.subscribeToPublishedEvents(callback);
+  fetchPublishedEvents().then(callback);
+  return () => {};
+}
+
+export function subscribeToEvent(idOrSlug: string, callback: (event: Event | null) => void): () => void {
+  if (isSupabaseEnabled) return sb.subscribeToEvent(idOrSlug, callback);
+  fetchEvent(idOrSlug).then(callback);
   return () => {};
 }
 

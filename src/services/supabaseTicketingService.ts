@@ -221,3 +221,94 @@ export async function saveCheckIn(record: CheckInRecord): Promise<void> {
 export function isActive(): boolean {
   return isSupabaseEnabled;
 }
+
+function subscribeToTableChanges(
+  channelName: string,
+  filter: string | undefined,
+  onChange: () => void
+): () => void {
+  const client = assertSupabase();
+  const channel = client
+    .channel(channelName)
+    .on(
+      'postgres_changes',
+      {
+        event: '*',
+        schema: 'public',
+        table: 'be_events',
+        ...(filter ? { filter } : {}),
+      },
+      onChange
+    )
+    .subscribe();
+
+  return () => {
+    client.removeChannel(channel);
+  };
+}
+
+/** Liste des événements publiés — chargement initial + mises à jour Realtime */
+export function subscribeToPublishedEvents(callback: (events: Event[]) => void): () => void {
+  if (!isSupabaseEnabled || !supabase) {
+    fetchPublishedEvents().then(callback);
+    return () => {};
+  }
+
+  let cancelled = false;
+
+  const refresh = () => {
+    fetchPublishedEvents()
+      .then((events) => {
+        if (!cancelled) callback(events);
+      })
+      .catch((err) => console.warn('[realtime] be_events refresh failed', err));
+  };
+
+  refresh();
+
+  const unsubscribe = subscribeToTableChanges('be_events:published', undefined, refresh);
+
+  return () => {
+    cancelled = true;
+    unsubscribe();
+  };
+}
+
+/** Un événement publié — chargement initial + mises à jour Realtime (places, votes…) */
+export function subscribeToEvent(
+  idOrSlug: string,
+  callback: (event: Event | null) => void
+): () => void {
+  if (!isSupabaseEnabled || !supabase) {
+    fetchEvent(idOrSlug).then(callback);
+    return () => {};
+  }
+
+  let cancelled = false;
+  let unsubscribeRealtime: (() => void) | null = null;
+
+  const refresh = () =>
+    fetchEvent(idOrSlug)
+      .then((event) => {
+        if (!cancelled) callback(event);
+        return event;
+      })
+      .catch((err) => {
+        console.warn('[realtime] be_event refresh failed', err);
+        return null;
+      });
+
+  refresh().then((event) => {
+    if (cancelled) return;
+
+    const filter = event?.id ? `id=eq.${event.id}` : `slug=eq.${idOrSlug}`;
+    unsubscribeRealtime = subscribeToTableChanges(`be_event:${event?.id ?? idOrSlug}`, filter, () => {
+      refresh();
+    });
+  });
+
+  return () => {
+    cancelled = true;
+    unsubscribeRealtime?.();
+  };
+}

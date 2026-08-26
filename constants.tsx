@@ -33,7 +33,7 @@ export const SERVICES: Service[] = [
     title: 'Décoration & Scénographie',
     subtitle: "Sublimer l'espace.",
     description: "Nous ne décorons pas une salle, nous créons une atmosphère. Grâce à notre bureau de design, nous concevons des univers visuels cohérents (bohème, royal, minimaliste).",
-    image: 'https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&q=80&w=800',
+    image: '/decoration-scenographie.jpg',
     icon: 'Palette'
   },
   {

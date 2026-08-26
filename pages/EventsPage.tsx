@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Ticket, SearchX } from 'lucide-react';
 import EventCard from '../components/ticketing/EventCard';
 import EventSearchBar from '../components/ticketing/EventSearchBar';
-import { fetchPublishedEvents } from '../src/services/ticketingService';
+import { subscribeToEvents } from '../src/services/ticketingService';
 import { DEFAULT_SEARCH_FILTERS, searchEvents } from '../src/lib/eventSearch';
 import type { Event } from '../src/types/ticketing';
 
@@ -16,31 +16,25 @@ const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
   const [error, setError] = useState('');
   const [filters, setFilters] = useState(DEFAULT_SEARCH_FILTERS);
 
-  const loadEvents = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await fetchPublishedEvents();
-      setEvents(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Impossible de charger les événements.');
-      setEvents([]);
-    } finally {
-      setLoading(false);
-      requestAnimationFrame(() => {
-        document.querySelectorAll('.event-card-item').forEach((el) => {
-          el.classList.add('is-visible');
-        });
+  const revealCards = useCallback(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.event-card-item').forEach((el) => {
+        el.classList.add('is-visible');
       });
-    }
+    });
   }, []);
 
   useEffect(() => {
-    loadEvents();
-    const onFocus = () => loadEvents();
-    window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
-  }, [loadEvents]);
+    setLoading(true);
+    setError('');
+    const unsubscribe = subscribeToEvents((data) => {
+      setEvents(data);
+      setError('');
+      setLoading(false);
+      revealCards();
+    });
+    return unsubscribe;
+  }, [revealCards]);
 
   const filteredResults = useMemo(
     () => searchEvents(events, filters),
