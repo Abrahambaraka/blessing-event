@@ -34,7 +34,6 @@ export const useScrollReveal = (currentPage?: string) => {
 
     observeNew();
 
-    // Ré-observer les éléments chargés dynamiquement (ex: cartes événements)
     const mutationObserver = new MutationObserver(() => {
       observeNew();
     });

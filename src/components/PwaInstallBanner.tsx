@@ -47,7 +47,7 @@ const PwaInstallBanner: React.FC = () => {
         <Download size={22} className="text-gold shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-sm">Installer Blessing Event</p>
-          <p className="text-white/70 text-xs mt-1">Accédez à la billetterie depuis votre écran d'accueil.</p>
+          <p className="text-white/70 text-xs mt-1">Retrouvez le site facilement depuis votre écran d'accueil.</p>
           <div className="flex gap-2 mt-3">
             <button
               type="button"

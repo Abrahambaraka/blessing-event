@@ -1,7 +1,7 @@
 {
   "name": "Blessing Event",
   "short_name": "Blessing",
-  "description": "L'excellence du protocole — billetterie et événements.",
+  "description": "L'excellence du protocole et l'art de recevoir à Lubumbashi.",
   "start_url": "/#home",
   "scope": "/",
   "display": "standalone",

@@ -2,11 +2,7 @@
 import React from 'react';
 import { SITE_CONTACT } from '../src/constants/contact';
 
-interface FooterProps {
-  onNavigate: (page: string) => void;
-}
-
-const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+const Footer: React.FC = () => {
   return (
     <footer className="bg-white py-10 md:py-16 border-t border-slate-100">
       <div className="container mx-auto px-4 md:px-6">

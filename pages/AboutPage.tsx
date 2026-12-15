@@ -58,6 +58,33 @@ const AboutPage: React.FC = () => {
             </div>
           </div>
 
+          <section className="mt-12 md:mt-20 bg-navy text-white rounded-xl overflow-hidden">
+            <div className="grid md:grid-cols-[1fr_2fr]">
+              <div className="bg-gold/10 flex items-center justify-center p-8 md:p-12">
+                <div className="w-28 h-28 md:w-36 md:h-36 rounded-full border border-gold/60 flex items-center justify-center text-gold font-serif text-4xl md:text-5xl">
+                  BE
+                </div>
+              </div>
+              <div className="p-6 md:p-12">
+                <p className="text-gold text-xs md:text-sm font-bold uppercase tracking-[0.2em] mb-3">
+                  Mot du CEO
+                </p>
+                <h2 className="text-xl md:text-3xl font-bold font-serif mb-4">
+                  Une vision portée par l'excellence
+                </h2>
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                  Depuis Lubumbashi, notre ambition est de faire de chaque rencontre une expérience
+                  remarquable. Chez Blessing Event, nous unissons rigueur, créativité et sens du
+                  service pour donner vie à des événements qui vous ressemblent et restent gravés
+                  dans les mémoires.
+                </p>
+                <p className="mt-6 text-gold text-xs font-bold uppercase tracking-[0.15em]">
+                  La Direction Générale · Blessing Event
+                </p>
+              </div>
+            </div>
+          </section>
+
         </div>
       </section>
 
