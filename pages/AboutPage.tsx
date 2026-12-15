@@ -80,6 +80,16 @@ const AboutPage: React.FC = () => {
               <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-gold md:text-sm">
                 CEO
               </p>
+              <p className="mt-6 text-sm leading-7 text-slate-600 md:mt-8 md:text-base md:leading-8">
+                Congolais à 100 %, Abraham Baraka cumule plus de cinq ans d’expérience dans
+                l’événementiel et dirige Blessing Event depuis plus de cinq ans. Depuis Lubumbashi,
+                il développe des solutions événementielles adaptées aux besoins réels de la
+                population congolaise.
+              </p>
+              <p className="mt-4 border-l-2 border-gold bg-[#f7f5f0] px-4 py-3 text-sm leading-7 text-navy/80 md:text-base">
+                Blessing Event est la première entreprise en RDC à proposer un service de
+                scénographie événementielle avec une maquette 3D offerte.
+              </p>
               <div className="mt-8 h-px w-full max-w-sm bg-navy/10" />
             </div>
           </section>
