@@ -31,21 +31,22 @@ const MethodologyPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-16 md:pt-20">
-      <section className="py-12 md:py-24 bg-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-20">
-            <h1 className="reveal-fade-up text-3xl md:text-5xl font-bold text-navy mb-4 md:mb-6 px-4" data-delay="0ms">Notre Méthode</h1>
-            <p className="reveal-fade-up text-slate-600 text-sm md:text-lg px-4" data-delay="150ms">
+    <div className="pt-20 md:pt-24">
+      <section className="bg-[#f7f5f0] py-16 md:py-24">
+        <div className="container mx-auto px-5 md:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center md:mb-20">
+            <p className="reveal-fade-up text-xs font-bold uppercase tracking-[0.25em] text-gold" data-delay="0ms">L'ingénierie du moment</p>
+            <h1 className="reveal-fade-up mb-4 mt-3 font-serif text-3xl text-navy md:mb-6 md:text-5xl" data-delay="80ms">Notre méthode</h1>
+            <p className="reveal-fade-up text-sm leading-7 text-slate-600 md:text-base" data-delay="150ms">
                 La réussite d'un événement n'est jamais le fruit du hasard. C'est l'aboutissement d'un processus rigoureux que nous avons baptisé "L'Ingénierie du Moment".
             </p>
           </div>
 
           <div className="relative">
             {/* Connection Line */}
-            <div className="absolute left-[50%] top-0 bottom-0 w-px bg-slate-200 hidden lg:block"></div>
+            <div className="absolute bottom-0 left-[50%] top-0 hidden w-px bg-gold/30 lg:block"></div>
 
-            <div className="space-y-12 md:space-y-24">
+            <div className="space-y-12 md:space-y-20">
               {process.map((step, idx) => {
                 const Icon = step.icon;
                 return (
@@ -54,22 +55,22 @@ const MethodologyPage: React.FC = () => {
                     className={`reveal-fade-up flex flex-col lg:flex-row items-center gap-6 md:gap-12 ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}
                     data-delay={`${idx * 150}ms`}
                   >
-                    <div className="lg:w-1/2 flex justify-center">
-                        <div className="w-20 h-20 md:w-24 md:h-24 bg-white border-2 border-gold rounded-full flex items-center justify-center text-navy shadow-xl relative z-10">
-                            <Icon size={32} className="md:w-10 md:h-10" />
-                            <div className="absolute -top-1.5 -right-1.5 md:-top-2 md:-right-2 w-7 h-7 md:w-8 md:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs md:text-sm">
+                    <div className="flex justify-center lg:w-1/2">
+                        <div className="relative z-10 flex h-20 w-20 items-center justify-center border border-gold bg-white text-navy shadow-xl md:h-24 md:w-24">
+                            <Icon size={32} />
+                            <div className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center bg-gold text-xs font-bold text-navy md:h-8 md:w-8">
                                 {idx + 1}
                             </div>
                         </div>
                     </div>
-                    <div className="lg:w-1/2 space-y-3 md:space-y-4 text-center lg:text-left px-4 lg:px-0">
-                        <h3 className="text-lg md:text-2xl font-bold text-navy uppercase tracking-wide">{step.title}</h3>
-                        <p className="text-slate-600 leading-relaxed max-w-md mx-auto lg:mx-0 text-sm md:text-base">
+                    <div className="space-y-3 px-4 text-center lg:w-1/2 lg:px-0 lg:text-left md:space-y-4">
+                        <h3 className="font-serif text-xl text-navy md:text-2xl">{step.title}</h3>
+                        <p className="mx-auto max-w-md text-sm leading-7 text-slate-600 md:text-base lg:mx-0">
                             {step.desc}
                         </p>
-                        <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
+                        <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
                             {step.details.map((detail, i) => (
-                                <span key={i} className="px-2.5 md:px-3 py-1 bg-slate-100 text-slate-500 text-[10px] md:text-xs font-bold uppercase rounded-full">
+                                <span key={i} className="bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-500 md:text-[10px]">
                                     {detail}
                                 </span>
                             ))}
@@ -84,20 +85,20 @@ const MethodologyPage: React.FC = () => {
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-12 md:py-24 bg-slate-50 border-t border-slate-200">
-          <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+      <section className="border-t border-slate-200 bg-white py-16 md:py-24">
+          <div className="container mx-auto grid items-center gap-8 px-5 md:grid-cols-2 md:gap-16 md:px-8">
               <div>
-                  <h2 className="reveal-fade-up text-2xl md:text-4xl font-bold text-navy mb-4 md:mb-8" data-delay="0ms">La "Bénédiction" Opérationnelle</h2>
-                  <p className="reveal-fade-up text-slate-600 mb-4 md:mb-6 leading-relaxed text-sm md:text-base" data-delay="150ms">
+                  <h2 className="reveal-fade-up mb-4 font-serif text-2xl text-navy md:mb-8 md:text-4xl" data-delay="0ms">La « bénédiction » opérationnelle</h2>
+                  <p className="reveal-fade-up mb-4 text-sm leading-7 text-slate-600 md:mb-6 md:text-base" data-delay="150ms">
                       Notre nom n'est pas qu'une étiquette, c'est une promesse. Nous considérons chaque événement comme une bénédiction qui nous est confiée, et notre méthodologie est le bouclier qui protège cette grâce des aléas logistiques.
                   </p>
-                  <blockquote className="reveal-fade-up border-l-4 border-gold pl-6 py-2 italic text-navy font-medium text-lg" data-delay="300ms">
+                  <blockquote className="reveal-fade-up border-l-2 border-gold py-2 pl-6 font-serif text-lg italic text-navy md:text-xl" data-delay="300ms">
                       "Le protocole est la grammaire de l'élégance."
                   </blockquote>
               </div>
-              <div className="reveal-fade-up bg-navy p-12 text-white rounded-2xl" data-delay="200ms">
-                  <h3 className="text-2xl font-bold mb-6 text-gold">Nos Engagements</h3>
-                  <ul className="space-y-4">
+              <div className="reveal-fade-up bg-navy p-7 text-white md:p-10" data-delay="200ms">
+                  <h3 className="mb-6 font-serif text-2xl text-gold">Nos engagements</h3>
+                  <ul className="space-y-4 text-sm text-white/75 md:text-base">
                       <li className="flex items-start">
                           <span className="text-gold mr-3">✓</span>
                           <span>Ponctualité absolue des équipes.</span>

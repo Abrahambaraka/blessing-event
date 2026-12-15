@@ -4,49 +4,45 @@ import { SITE_CONTACT } from '../src/constants/contact';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-white py-10 md:py-16 border-t border-slate-100">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
-          <div className="col-span-2">
+    <footer className="border-t border-white/10 bg-navy py-12 text-white md:py-16">
+      <div className="container mx-auto px-5 md:px-8">
+        <div className="mb-10 grid gap-10 sm:grid-cols-2 lg:mb-14 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-16">
+          <div>
             <img
               src="/logo.png?v=4"
               alt="Blessing Event"
-              className="h-14 md:h-16 w-auto max-w-[200px] object-contain bg-transparent mb-4 md:mb-6"
+              className="mb-5 h-14 w-auto max-w-[200px] object-contain md:h-16"
             />
-            <p className="text-slate-500 max-w-sm leading-relaxed text-xs md:text-sm">
+            <p className="max-w-sm text-sm leading-7 text-white/60">
               L'excellence du protocole et l'art de recevoir. Nous transformons vos visions en réalités mémorables à Lubumbashi et au-delà.
             </p>
           </div>
           
           <div>
-            <h4 className="text-navy font-bold uppercase tracking-wide md:tracking-widest text-xs md:text-sm mb-4 md:mb-6">Navigation</h4>
-            <ul className="space-y-2 md:space-y-3 text-xs md:text-sm text-slate-500">
-              <li><a href="#home" className="hover:text-gold transition-colors">Accueil</a></li>
-              <li><a href="#about" className="hover:text-gold transition-colors">À Propos</a></li>
-              <li><a href="#services" className="hover:text-gold transition-colors">Nos Services</a></li>
-              <li><a href="#contact" className="hover:text-gold transition-colors">Contact</a></li>
+            <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-gold">Navigation</h4>
+            <ul className="space-y-3 text-sm text-white/65">
+              <li><a href="#home" className="transition-colors hover:text-gold">Accueil</a></li>
+              <li><a href="#about" className="transition-colors hover:text-gold">À propos</a></li>
+              <li><a href="#services" className="transition-colors hover:text-gold">Nos services</a></li>
+              <li><a href="#contact" className="transition-colors hover:text-gold">Contact</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-navy font-bold uppercase tracking-wide md:tracking-widest text-xs md:text-sm mb-4 md:mb-6">Suivez-Nous</h4>
-            <ul className="space-y-2 md:space-y-3 text-xs md:text-sm text-slate-500">
-              <li><a href="#" className="hover:text-gold transition-colors">Instagram</a></li>
-              <li><a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Facebook</a></li>
-              <li><a href="#" className="hover:text-gold transition-colors">LinkedIn</a></li>
+            <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-gold">Contact</h4>
+            <ul className="space-y-3 text-sm text-white/65">
+              <li><a href={`mailto:${SITE_CONTACT.email}`} className="break-all transition-colors hover:text-gold">{SITE_CONTACT.email}</a></li>
+              <li><a href={SITE_CONTACT.phoneTel} className="transition-colors hover:text-gold">{SITE_CONTACT.phone}</a></li>
+              <li><a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">Facebook</a></li>
             </ul>
           </div>
         </div>
         
-        <div className="pt-6 md:pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
-          <div className="text-slate-400 text-[10px] md:text-xs text-center">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
+          <div className="text-[10px] text-white/45 md:text-xs">
             &copy; {new Date().getFullYear()} Blessing Event. Lubumbashi, RDC. Immatriculé au RCCM.
           </div>
-
-          <div className="flex space-x-4 md:space-x-6 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-navy">
-             <a href="#" className="hover:text-gold transition-custom">Mentions Légales</a>
-             <a href="#" className="hover:text-gold transition-custom">Confidentialité</a>
-          </div>
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-gold/70">Excellence & distinction</span>
         </div>
       </div>
     </footer>

@@ -12,11 +12,12 @@ const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-16 md:pt-20">
-      <section className="bg-navy py-12 md:py-24">
-          <div className="container mx-auto px-4 md:px-6 text-center">
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 md:mb-6">Écrivons Votre Histoire</h1>
-              <p className="text-gold text-base md:text-lg max-w-2xl mx-auto font-serif italic px-4">Prenez rendez-vous avec l'excellence pour vos futurs projets.</p>
+    <div className="pt-20 md:pt-24">
+      <section className="bg-navy py-16 md:py-24">
+          <div className="container mx-auto px-5 text-center md:px-8">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-gold">À votre écoute</p>
+              <h1 className="font-serif text-3xl text-white md:text-5xl">Écrivons votre histoire</h1>
+              <p className="mx-auto mt-4 max-w-2xl font-serif text-base italic text-white/65 md:text-lg">Prenez rendez-vous avec l'excellence pour vos futurs projets.</p>
           </div>
       </section>
 
@@ -24,28 +25,28 @@ const ContactPage: React.FC = () => {
         <Contact />
       </div>
 
-      <section className="py-12 md:py-24 bg-slate-50">
-          <div className="container mx-auto px-4 md:px-6">
+      <section className="bg-[#f7f5f0] py-16 md:py-24">
+          <div className="container mx-auto px-5 md:px-8">
               <div className="grid lg:grid-cols-3 gap-8 md:gap-12">
                   <div className="lg:col-span-1 space-y-6 md:space-y-8">
-                      <h2 className="text-2xl md:text-3xl font-bold text-navy">Informations Utiles</h2>
+                      <h2 className="font-serif text-2xl text-navy md:text-3xl">Informations utiles</h2>
                       <div className="space-y-4 md:space-y-6">
                           <div className="flex items-center space-x-3 md:space-x-4">
-                              <div className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold flex-shrink-0"><Clock size={18} className="md:w-5 md:h-5" /></div>
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy text-gold md:h-12 md:w-12"><Clock size={18} /></div>
                               <div>
                                   <p className="font-bold text-navy text-sm md:text-base">Heures d'Ouverture</p>
                                   <p className="text-slate-500 text-xs md:text-sm">Lun - Ven : 08h00 - 18h00</p>
                               </div>
                           </div>
                           <div className="flex items-center space-x-3 md:space-x-4">
-                              <div className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold flex-shrink-0"><MapPin size={18} className="md:w-5 md:h-5" /></div>
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy text-gold md:h-12 md:w-12"><MapPin size={18} /></div>
                               <div>
                                   <p className="font-bold text-navy text-sm md:text-base">Bureau Local</p>
                                   <p className="text-slate-500 text-xs md:text-sm">{SITE_CONTACT.addressShort}</p>
                               </div>
                           </div>
                           <div className="flex items-center space-x-3 md:space-x-4">
-                              <div className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold flex-shrink-0"><Phone size={18} className="md:w-5 md:h-5" /></div>
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy text-gold md:h-12 md:w-12"><Phone size={18} /></div>
                               <div>
                                   <p className="font-bold text-navy text-sm md:text-base">Téléphone</p>
                                   <a href={SITE_CONTACT.phoneTel} className="text-slate-500 text-xs md:text-sm hover:text-gold transition-colors">
@@ -54,7 +55,7 @@ const ContactPage: React.FC = () => {
                               </div>
                           </div>
                           <div className="flex items-center space-x-3 md:space-x-4">
-                              <div className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold flex-shrink-0"><Mail size={18} className="md:w-5 md:h-5" /></div>
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy text-gold md:h-12 md:w-12"><Mail size={18} /></div>
                               <div>
                                   <p className="font-bold text-navy text-sm md:text-base">Email</p>
                                   <a href={`mailto:${SITE_CONTACT.email}`} className="text-slate-500 text-xs md:text-sm hover:text-gold transition-colors break-all">
@@ -66,14 +67,14 @@ const ContactPage: React.FC = () => {
                   </div>
 
                   <div className="lg:col-span-2">
-                      <h2 className="text-2xl md:text-3xl font-bold text-navy mb-6 md:mb-12 flex items-center">
+                      <h2 className="mb-6 flex items-center font-serif text-2xl text-navy md:mb-10 md:text-3xl">
                           <HelpCircle className="mr-3 md:mr-4 text-gold flex-shrink-0" size={24} /> Questions Fréquentes
                       </h2>
                       <div className="space-y-4 md:space-y-6">
                           {faqs.map((faq, i) => (
-                              <div key={i} className="bg-white p-4 md:p-8 rounded-xl shadow-sm border border-slate-100">
-                                  <h4 className="text-base md:text-lg font-bold text-navy mb-2 md:mb-3">{faq.q}</h4>
-                                  <p className="text-slate-600 leading-relaxed text-sm md:text-base">{faq.a}</p>
+                              <div key={i} className="border border-slate-200 bg-white p-5 md:p-7">
+                                  <h4 className="mb-2 font-serif text-lg text-navy md:mb-3 md:text-xl">{faq.q}</h4>
+                                  <p className="text-sm leading-7 text-slate-600 md:text-base">{faq.a}</p>
                               </div>
                           ))}
                       </div>

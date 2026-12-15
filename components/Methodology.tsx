@@ -10,32 +10,32 @@ const Methodology: React.FC = () => {
   ];
 
   return (
-    <section id="methodology-preview" className="py-24 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row gap-16 items-start">
-          <div className="md:w-1/3">
-             <h3 className="reveal-fade-up text-gold tracking-[0.2em] font-semibold text-sm uppercase mb-4" data-delay="0ms">Notre Processus</h3>
-             <h2 className="reveal-fade-up text-4xl font-bold text-navy mb-6" data-delay="150ms">Votre Projet, Notre Méthodologie</h2>
-             <p className="reveal-fade-up text-slate-600 mb-8" data-delay="300ms">Un événement mémorable est une "bénédiction" que nous mettons en scène avec une précision mathématique.</p>
+    <section id="methodology-preview" className="bg-navy py-16 text-white md:py-24">
+      <div className="container mx-auto px-5 md:px-8">
+        <div className="flex flex-col items-start gap-12 lg:flex-row lg:gap-20">
+          <div className="lg:w-1/3">
+             <h3 className="reveal-fade-up text-xs font-bold uppercase tracking-[0.25em] text-gold md:text-sm" data-delay="0ms">Notre processus</h3>
+             <h2 className="reveal-fade-up mb-5 mt-3 font-serif text-3xl leading-tight text-white md:text-4xl" data-delay="150ms">Votre projet, notre méthodologie</h2>
+             <p className="reveal-fade-up mb-8 text-sm leading-7 text-white/65 md:text-base" data-delay="300ms">Un événement mémorable est une bénédiction que nous mettons en scène avec précision, écoute et exigence.</p>
              <div className="reveal-fade-up" data-delay="450ms">
-               <a href="#methodology" className="inline-flex items-center text-gold font-bold text-xs uppercase tracking-widest hover:gap-4 gap-2 transition-all group">
+               <a href="#methodology" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold transition-all hover:gap-4 group">
                   Étudier notre méthode complète <span className="text-lg group-hover:translate-x-1 transition-transform">→</span>
                </a>
              </div>
           </div>
-          <div className="md:w-2/3 grid gap-8">
+          <div className="grid w-full gap-3 lg:w-2/3">
             {steps.map((step, idx) => (
 
               <div 
                 key={idx} 
-                className="reveal-fade-up flex gap-6 items-start group"
+                className="reveal-fade-up group flex items-start gap-5 border-b border-white/15 py-5 first:pt-0 md:gap-8 md:py-7"
                 data-delay={`${idx * 150}ms`}
               >
 
-                <div className="text-4xl font-serif font-bold text-slate-100 group-hover:text-gold transition-custom">0{idx + 1}</div>
-                <div className="pt-2">
-                  <h4 className="text-xl font-bold text-navy mb-2 tracking-wide uppercase">{step.name}</h4>
-                  <p className="text-slate-600">{step.desc}</p>
+                <div className="font-serif text-3xl text-gold/70 transition-custom group-hover:text-gold md:text-4xl">0{idx + 1}</div>
+                <div className="pt-1">
+                  <h4 className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-white md:text-base">{step.name}</h4>
+                  <p className="text-sm leading-6 text-white/60">{step.desc}</p>
                 </div>
               </div>
             ))}
