@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
         <div className="relative z-10 max-w-2xl">
           <div className="reveal-fade-up mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gold md:text-xs" data-delay="0ms">
             <span className="h-px w-10 bg-gold" />
-            Blessing Event · Lubumbashi
+            Blessing Event · RDC
           </div>
           <h1 className="reveal-fade-up font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl" data-delay="120ms">
             L'art de recevoir,

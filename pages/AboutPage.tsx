@@ -12,7 +12,7 @@ const AboutPage: React.FC = () => {
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/45" />
         <div className="container relative z-10 mx-auto px-5 md:px-8">
-          <p className="reveal-fade-up mb-4 text-xs font-bold uppercase tracking-[0.25em] text-gold" data-delay="0ms">Blessing Event · Lubumbashi</p>
+          <p className="reveal-fade-up mb-4 text-xs font-bold uppercase tracking-[0.25em] text-gold" data-delay="0ms">Blessing Event · RDC</p>
           <h1 className="reveal-fade-up max-w-3xl font-serif text-4xl leading-tight text-white sm:text-5xl md:text-6xl" data-delay="100ms">Une histoire de distinction.</h1>
           <p className="reveal-fade-up mt-5 max-w-xl text-sm leading-7 text-white/70 md:text-base" data-delay="200ms">L'excellence du protocole et l'art de recevoir, au service de vos moments les plus précieux.</p>
         </div>
