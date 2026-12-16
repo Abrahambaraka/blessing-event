@@ -34,6 +34,8 @@ const Footer: React.FC = () => {
               <li><a href={`mailto:${SITE_CONTACT.email}`} className="break-all transition-colors hover:text-gold">{SITE_CONTACT.email}</a></li>
               <li><a href={SITE_CONTACT.phoneTel} className="transition-colors hover:text-gold">{SITE_CONTACT.phone}</a></li>
               <li><a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">Facebook</a></li>
+              <li><a href={SITE_CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">Instagram</a></li>
+              <li><a href={SITE_CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">TikTok</a></li>
             </ul>
           </div>
         </div>

@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Facebook, Music2 } from 'lucide-react';
 import { SITE_CONTACT } from '../src/constants/contact';
 
 const EVENT_TYPES = [
@@ -144,9 +144,9 @@ const Contact: React.FC = () => {
             <div className="mt-8 md:mt-12 relative z-10">
               <p className="text-[10px] md:text-xs uppercase tracking-widest text-gold font-bold mb-3 md:mb-4">Réseaux Sociaux</p>
               <div className="flex space-x-3 md:space-x-4">
-                <a href="#" className="w-9 h-9 md:w-10 md:h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold transition-custom"><Instagram size={18} className="md:w-5 md:h-5" /></a>
-                <a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="w-9 h-9 md:w-10 md:h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold transition-custom" aria-label="Facebook Blessing Event"><Facebook size={18} className="md:w-5 md:h-5" /></a>
-                <a href="#" className="w-9 h-9 md:w-10 md:h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold transition-custom"><Linkedin size={18} className="md:w-5 md:h-5" /></a>
+                <a href={SITE_CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="Instagram Blessing Event"><Instagram size={18} className="md:h-5 md:w-5" /></a>
+                <a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="Facebook Blessing Event"><Facebook size={18} className="md:h-5 md:w-5" /></a>
+                <a href={SITE_CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="TikTok Blessing Event"><Music2 size={18} className="md:h-5 md:w-5" /></a>
               </div>
             </div>
           </div>
