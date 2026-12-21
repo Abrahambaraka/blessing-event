@@ -5,9 +5,11 @@ import { SITE_CONTACT } from '../src/constants/contact';
 
 const EVENT_TYPES = [
   'Mariage de Prestige',
+  'Cérémonie privée ou familiale',
   'Sommet Institutionnel',
   'Soirée de Gala',
   'Lancement de Produit',
+  'Festival ou partenariat annuel',
   'Autre',
 ] as const;
 
