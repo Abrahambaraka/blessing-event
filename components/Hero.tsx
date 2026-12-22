@@ -5,7 +5,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 const Hero: React.FC = () => {
   return (
     <section id="home" className="relative overflow-hidden bg-navy text-white">
-      <div className="container relative mx-auto flex min-h-[calc(100svh-4rem)] flex-col justify-center px-5 py-10 md:px-8 lg:py-20">
+      <div className="container relative mx-auto flex min-h-[calc(100svh-4rem)] flex-col justify-center px-5 pt-10 pb-0 md:px-8 lg:pt-20 lg:pb-0">
         <div className="relative z-10 max-w-2xl lg:w-[58%]">
           <div className="reveal-fade-up mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gold md:text-xs" data-delay="0ms">
             <span className="h-px w-10 bg-gold" />
