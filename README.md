@@ -22,9 +22,9 @@ Le site ne nécessite aucune variable d'environnement pour fonctionner.
 
 ## Application Android / Google Play
 
-Le projet utilise Capacitor 8. L’identifiant d’application est `com.blessingevent.app` (à conserver après la première publication) et les versions Android ciblent l’API 36. Le dossier `android/` est versionné; seuls les fichiers de compilation et de signature locaux sont ignorés.
+Le projet utilise Capacitor 8. L’identifiant d’application est `com.blessingevent.app` (à conserver après la première publication), la version Android préparée est `1.1.0` (`versionCode` 2) et les versions ciblent l’API 36. Si la dernière version publiée sur Play Console utilise déjà le code 2 ou supérieur, augmentez `versionCode` avant de générer le bundle. Le dossier `android/` est versionné; seuls les fichiers de compilation et de signature locaux sont ignorés.
 
-Prérequis : Android Studio avec Android SDK 36 et JDK 21. Pour synchroniser les sources web et ouvrir le projet :
+Prérequis : Android Studio avec Android SDK 36 et JDK 17 ou plus récent. Pour synchroniser les sources web et ouvrir le projet :
 
 ```sh
 npm ci
@@ -32,13 +32,12 @@ npm run android:sync
 npx cap open android
 ```
 
-Le bundle Android App Bundle se trouve dans `android/app/build/outputs/bundle/release/`. Pour le générer avec le wrapper Gradle sous Windows :
+Pour générer un bundle signé prêt à être téléversé sur Google Play, lancez depuis la racine du dépôt :
 
 ```powershell
-cd android
-.\gradlew.bat bundleRelease
+.\android\build-playstore.ps1
 ```
 
-La signature de publication n’est pas incluse au dépôt. Dans Google Play Console, activez Play App Signing et utilisez une clé d’envoi conservée en lieu sûr. Pour signer via Gradle, définissez localement `PLAY_STORE_KEYSTORE_PATH`, `PLAY_STORE_KEYSTORE_PASSWORD`, `PLAY_STORE_KEY_ALIAS` et `PLAY_STORE_KEY_PASSWORD`; Gradle refuse une configuration partielle. Ne commitez jamais le fichier de clé ni les mots de passe. Sans ces variables, Gradle peut produire un bundle non signé, impropre au téléversement sur Play Console.
+Le script synchronise et compile l’application, demande localement le chemin de la clé d’envoi, son alias et ses mots de passe (sans les enregistrer dans le dépôt), puis vérifie la signature. Le fichier prêt se trouve dans `android/app/build/outputs/bundle/release/app-release.aab`. Il utilise par défaut `blessing-event-upload.jks` à la racine. Conservez une copie sécurisée de la clé et activez Play App Signing dans Google Play Console. Ne téléversez jamais un bundle non signé.
 
-Avant la publication, vérifiez l’unicité de l’identifiant d’application dans Play Console et préparez la fiche du magasin, la classification du contenu, la déclaration de sécurité des données et une URL de politique de confidentialité. Le formulaire de contact transmet le nom, l’adresse e-mail et le message à FormSubmit; déclarez ce traitement dans la fiche et la politique de confidentialité.
+Avant la publication, vérifiez l’unicité de l’identifiant `com.blessingevent.app` dans Play Console. Incrémentez `versionCode` et mettez à jour `versionName` dans `android/app/build.gradle` à chaque nouvelle version. Préparez aussi la fiche du magasin, la classification du contenu, la déclaration de sécurité des données et une URL de politique de confidentialité. Le formulaire de contact transmet le nom, l’adresse e-mail et le message à FormSubmit; déclarez ce traitement dans la fiche et la politique de confidentialité.

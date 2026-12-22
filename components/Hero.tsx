@@ -39,28 +39,21 @@ const Hero: React.FC = () => {
           <div className="absolute -right-4 -top-4 h-28 w-28 border-r border-t border-gold/70 sm:-right-6 sm:-top-6 sm:h-40 sm:w-40" />
           <div className="relative aspect-[4/3] overflow-hidden border border-white/10 sm:aspect-[16/10] lg:aspect-[4/3]">
             <img
-              src="/hero-uniform.jpg"
-              alt="Équipe Blessing Event en service d'accueil"
-              className="h-full w-full object-cover object-[center_20%]"
+              src="/hero-hotesse.jpg"
+              alt="Hôtesse de Blessing Event en tenue d'accueil"
+              className="h-full w-full object-cover object-[center_5%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/15 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pb-6 sm:p-8">
-              <div className="max-w-[calc(100%-4.5rem)]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">Excellence & élégance</p>
-                <p className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">Chaque détail compte.</p>
-              </div>
-              <a
-                href="#services-preview"
-                aria-label="Défiler vers nos services"
-                onClick={(event) => {
-                  event.preventDefault();
-                  document.getElementById('services-preview')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-navy transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:w-14"
-              >
-                <ArrowDownRight size={24} strokeWidth={1.5} />
-              </a>
-            </div>
+            <a
+              href="#services-preview"
+              aria-label="Défiler vers nos services"
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById('services-preview')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="absolute bottom-5 right-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-navy transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-7 sm:right-7 sm:h-14 sm:w-14"
+            >
+              <ArrowDownRight size={24} strokeWidth={1.5} />
+            </a>
           </div>
         </div>
       </div>

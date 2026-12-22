@@ -2,10 +2,21 @@
   --transition-ease-premium: cubic-bezier(0.25, 1, 0.5, 1);
   --transition-duration-reveal: 1.2s;
   --color-navy: #0B213F;
+  --brand-blue-gradient: linear-gradient(115deg, #102F66 0%, #2F61A8 52%, #5083CD 100%);
   --color-gold: #C5A059;
   --color-gold-contrast: #806020;
   --native-status-bar-inset: 0px;
   --native-navigation-bar-inset: 0px;
+}
+
+.bg-navy {
+  background-color: var(--color-navy);
+  background-image: var(--brand-blue-gradient);
+}
+
+.bg-navy.hover\:bg-gold:hover,
+.bg-navy.hover\:bg-white:hover {
+  background-image: none;
 }
 
 html {

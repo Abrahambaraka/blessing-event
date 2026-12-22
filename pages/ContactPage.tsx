@@ -1,7 +1,7 @@
 
 import React from 'react';
 import Contact from '../components/Contact';
-import { HelpCircle, Clock, MapPin, Phone, Mail } from 'lucide-react';
+import { HelpCircle, Clock, MapPin, Phone, Mail, Download } from 'lucide-react';
 import { SITE_CONTACT } from '../src/constants/contact';
 
 const ContactPage: React.FC = () => {
@@ -18,6 +18,14 @@ const ContactPage: React.FC = () => {
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-gold">À votre écoute</p>
               <h1 className="font-serif text-3xl text-white md:text-5xl">Écrivons votre histoire</h1>
               <p className="mx-auto mt-4 max-w-2xl font-serif text-base italic text-white/65 md:text-lg">Prenez rendez-vous avec l'excellence pour vos futurs projets.</p>
+              <a
+                  href="/documents/profil-entreprise-blessing-event.pdf"
+                  download="Profil-d-Entreprise-Blessing-Event.pdf"
+                  className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 bg-gold px-6 py-3 text-sm font-bold uppercase tracking-wider text-navy transition-colors hover:bg-white"
+              >
+                  <Download size={18} aria-hidden="true" />
+                  Télécharger notre profil
+              </a>
           </div>
       </section>
 
