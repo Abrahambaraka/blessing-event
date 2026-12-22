@@ -15,7 +15,11 @@ const Services: React.FC = () => {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 md:gap-7">
           {SERVICES.slice(0, 6).map((service, index) => {
             const Icon = ICON_MAP[service.icon];
-            const imagePosition = service.id === 'protocol' || service.id === 'service-poles' ? 'object-top' : 'object-[center_20%]';
+            const imagePosition = service.id === 'protocol'
+              ? 'object-[center_25%]'
+              : service.id === 'service-poles'
+                ? 'object-[center_52%]'
+                : 'object-[center_20%]';
             return (
               <div 
                 key={service.id} 

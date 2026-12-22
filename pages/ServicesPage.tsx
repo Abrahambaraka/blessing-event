@@ -98,7 +98,11 @@ const ServicesPage: React.FC = () => {
               }
 
               const Icon = ICON_MAP[service.icon];
-              const imagePosition = service.id === 'protocol' ? 'object-top' : 'object-[center_20%]';
+              const imagePosition = service.id === 'protocol'
+                ? 'object-[center_25%]'
+                : service.id === 'service-poles'
+                  ? 'object-[center_52%]'
+                  : 'object-[center_20%]';
               return (
                 <div key={service.id} className={`reveal-fade-up flex flex-col items-center gap-6 lg:gap-14 ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
                   <div className="w-full lg:w-1/2">
