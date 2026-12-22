@@ -5,8 +5,8 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 const Hero: React.FC = () => {
   return (
     <section id="home" className="relative overflow-hidden bg-navy text-white">
-      <div className="container mx-auto grid min-h-[calc(100svh-4rem)] items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
-        <div className="relative z-10 max-w-2xl">
+      <div className="container relative mx-auto flex min-h-[calc(100svh-4rem)] flex-col justify-center px-5 py-10 md:px-8 lg:py-20">
+        <div className="relative z-10 max-w-2xl lg:w-[58%]">
           <div className="reveal-fade-up mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gold md:text-xs" data-delay="0ms">
             <span className="h-px w-10 bg-gold" />
             Blessing Event · RDC
@@ -35,26 +35,23 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="reveal-fade-up relative mx-auto mb-4 w-full max-w-xl lg:mb-0 lg:ml-auto" data-delay="240ms">
-          <div className="absolute -right-4 -top-4 h-28 w-28 border-r border-t border-gold/70 sm:-right-6 sm:-top-6 sm:h-40 sm:w-40" />
-          <div className="relative aspect-[4/3] overflow-hidden border border-white/10 sm:aspect-[16/10] lg:aspect-[4/3]">
-            <img
-              src="/hero-hotesse.jpg"
-              alt="Hôtesse de Blessing Event en tenue d'accueil"
-              className="h-full w-full object-cover object-[center_5%]"
-            />
-            <a
-              href="#services-preview"
-              aria-label="Défiler vers nos services"
-              onClick={(event) => {
-                event.preventDefault();
-                document.getElementById('services-preview')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="absolute bottom-5 right-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-navy transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-7 sm:right-7 sm:h-14 sm:w-14"
-            >
-              <ArrowDownRight size={24} strokeWidth={1.5} />
-            </a>
-          </div>
+        <div className="reveal-fade-up relative mx-auto mt-6 aspect-square w-full max-w-xl lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[58%] lg:max-w-[760px]" data-delay="240ms">
+          <img
+            src="/hero-hotesse-cutout.png"
+            alt="Hôtesse de Blessing Event en tenue d'accueil"
+            className="absolute inset-0 h-full w-full object-contain object-bottom lg:object-right-bottom"
+          />
+          <a
+            href="#services-preview"
+            aria-label="Défiler vers nos services"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById('services-preview')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="absolute bottom-5 right-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-navy transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-7 sm:right-7 sm:h-14 sm:w-14"
+          >
+            <ArrowDownRight size={24} strokeWidth={1.5} />
+          </a>
         </div>
       </div>
     </section>
