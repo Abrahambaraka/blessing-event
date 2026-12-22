@@ -39,7 +39,9 @@ body {
 }
 
 .mobile-nav-panel {
-  max-height: calc(100dvh - 4rem - max(env(safe-area-inset-top, 0px), var(--native-status-bar-inset)));
+  box-sizing: border-box;
+  padding-top: max(env(safe-area-inset-top, 0px), var(--native-status-bar-inset));
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-navigation-bar-inset));
 }
 
 .safe-area-toast {

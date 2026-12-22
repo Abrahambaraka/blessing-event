@@ -15,6 +15,22 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
   const navLinks = [
     { name: 'Accueil', href: '#home', id: 'home' },
     { name: 'À Propos', href: '#about', id: 'about' },
@@ -65,17 +81,39 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
         </button>
       </div>
 
-      <div
-        id="mobile-navigation"
+      <button
+        type="button"
+        aria-label="Fermer le menu"
+        tabIndex={isMobileMenuOpen ? 0 : -1}
         aria-hidden={!isMobileMenuOpen}
-        className={`mobile-nav-panel absolute left-0 top-full w-full overflow-y-auto border-t border-slate-100 bg-white shadow-xl transition-all duration-300 md:hidden ${isMobileMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`fixed inset-0 z-[60] bg-navy/35 transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      />
+
+      <nav
+        id="mobile-navigation"
+        aria-label="Navigation mobile"
+        aria-hidden={!isMobileMenuOpen}
+        className={`mobile-nav-panel fixed inset-y-0 left-0 z-[70] flex h-[100dvh] w-4/5 max-w-xs flex-col overflow-y-auto border-r border-slate-100 bg-white shadow-xl transition-transform duration-300 md:hidden ${isMobileMenuOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'}`}
       >
-        <div className="flex flex-col gap-2 p-5">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2">
+          <span className="text-sm font-semibold text-navy">Menu</span>
+          <button
+            type="button"
+            aria-label="Fermer le menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="flex flex-col px-4 py-1">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className={`flex min-h-11 items-center rounded-md px-3 text-base font-semibold tracking-wide transition-custom ${
+              className={`flex min-h-11 items-center border-b border-slate-200 py-2 text-sm font-semibold leading-5 transition-colors ${
                 currentPage === link.id ? 'text-gold-contrast' : 'text-navy'
               }`}
               onClick={() => setIsMobileMenuOpen(false)}
@@ -85,13 +123,13 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
           ))}
           <a
             href="#contact"
-            className="mt-2 flex min-h-12 items-center justify-center rounded-md bg-navy px-5 text-sm font-bold uppercase tracking-widest text-white"
+            className="mt-3 flex min-h-11 items-center justify-center bg-navy px-4 text-xs font-bold uppercase tracking-wider text-white"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Demander un devis
           </a>
         </div>
-      </div>
+      </nav>
     </nav>
   );
 };
