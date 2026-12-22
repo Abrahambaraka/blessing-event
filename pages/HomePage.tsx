@@ -14,7 +14,7 @@ const HomePage: React.FC = () => {
       <About />
       <Values />
       <Services />
-      <div className="py-12 md:py-24 bg-navy text-center border-y border-white/5">
+      <div className="border-y border-white/5 bg-navy py-12 text-center md:py-16">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-xl md:text-3xl lg:text-5xl font-serif text-white italic mb-6 md:mb-10 leading-snug max-w-4xl mx-auto px-4">
             "Faire de chaque événement une bénédiction mémorable."

@@ -16,7 +16,7 @@ const Methodology: React.FC = () => {
           <div className="lg:w-1/3">
              <h3 className="reveal-fade-up text-xs font-bold uppercase tracking-[0.25em] text-gold md:text-sm" data-delay="0ms">Notre processus</h3>
              <h2 className="reveal-fade-up mb-5 mt-3 font-serif text-3xl leading-tight text-white md:text-4xl" data-delay="150ms">Votre projet, notre méthodologie</h2>
-             <p className="reveal-fade-up mb-8 text-sm leading-7 text-white/65 md:text-base" data-delay="300ms">Un événement mémorable est une bénédiction que nous mettons en scène avec précision, écoute et exigence.</p>
+             <p className="reveal-fade-up mb-8 text-base leading-relaxed text-white/80" data-delay="300ms">Un événement mémorable est une bénédiction que nous mettons en scène avec précision, écoute et exigence.</p>
              <div className="reveal-fade-up" data-delay="450ms">
                <a href="#methodology" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold transition-all hover:gap-4 group">
                   Étudier notre méthode complète <span className="text-lg group-hover:translate-x-1 transition-transform">→</span>
@@ -35,7 +35,7 @@ const Methodology: React.FC = () => {
                 <div className="font-serif text-3xl text-gold/70 transition-custom group-hover:text-gold md:text-4xl">0{idx + 1}</div>
                 <div className="pt-1">
                   <h4 className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-white md:text-base">{step.name}</h4>
-                  <p className="text-sm leading-6 text-white/60">{step.desc}</p>
+                  <p className="text-base leading-relaxed text-white/80">{step.desc}</p>
                 </div>
               </div>
             ))}

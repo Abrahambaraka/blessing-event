@@ -31,13 +31,13 @@ const MethodologyPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-20 md:pt-24">
+    <div>
       <section className="bg-[#f7f5f0] py-16 md:py-24">
         <div className="container mx-auto px-5 md:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center md:mb-20">
             <p className="reveal-fade-up text-xs font-bold uppercase tracking-[0.25em] text-gold" data-delay="0ms">L'ingénierie du moment</p>
             <h1 className="reveal-fade-up mb-4 mt-3 font-serif text-3xl text-navy md:mb-6 md:text-5xl" data-delay="80ms">Notre méthode</h1>
-            <p className="reveal-fade-up text-sm leading-7 text-slate-600 md:text-base" data-delay="150ms">
+            <p className="reveal-fade-up text-base leading-relaxed text-slate-700" data-delay="150ms">
                 La réussite d'un événement n'est jamais le fruit du hasard. C'est l'aboutissement d'un processus rigoureux que nous avons baptisé "L'Ingénierie du Moment".
             </p>
           </div>
@@ -65,7 +65,7 @@ const MethodologyPage: React.FC = () => {
                     </div>
                     <div className="space-y-3 px-4 text-center lg:w-1/2 lg:px-0 lg:text-left md:space-y-4">
                         <h3 className="font-serif text-xl text-navy md:text-2xl">{step.title}</h3>
-                        <p className="mx-auto max-w-md text-sm leading-7 text-slate-600 md:text-base lg:mx-0">
+                        <p className="mx-auto max-w-md text-base leading-relaxed text-slate-700 lg:mx-0">
                             {step.desc}
                         </p>
                         <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
@@ -89,7 +89,7 @@ const MethodologyPage: React.FC = () => {
           <div className="container mx-auto grid items-center gap-8 px-5 md:grid-cols-2 md:gap-16 md:px-8">
               <div>
                   <h2 className="reveal-fade-up mb-4 font-serif text-2xl text-navy md:mb-8 md:text-4xl" data-delay="0ms">La « bénédiction » opérationnelle</h2>
-                  <p className="reveal-fade-up mb-4 text-sm leading-7 text-slate-600 md:mb-6 md:text-base" data-delay="150ms">
+                  <p className="reveal-fade-up mb-4 text-base leading-relaxed text-slate-700 md:mb-6" data-delay="150ms">
                       Notre nom n'est pas qu'une étiquette, c'est une promesse. Nous considérons chaque événement comme une bénédiction qui nous est confiée, et notre méthodologie est le bouclier qui protège cette grâce des aléas logistiques.
                   </p>
                   <blockquote className="reveal-fade-up border-l-2 border-gold py-2 pl-6 font-serif text-lg italic text-navy md:text-xl" data-delay="300ms">

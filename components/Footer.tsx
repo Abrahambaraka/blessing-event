@@ -4,7 +4,7 @@ import { SITE_CONTACT } from '../src/constants/contact';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-white/10 bg-navy py-12 text-white md:py-16">
+    <footer className="safe-area-footer border-t border-white/10 bg-navy py-12 text-white md:py-16">
       <div className="container mx-auto px-5 md:px-8">
         <div className="mb-10 grid gap-10 sm:grid-cols-2 lg:mb-14 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-16">
           <div>
@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
               alt="Blessing Event"
               className="mb-5 h-14 w-auto max-w-[200px] object-contain md:h-16"
             />
-            <p className="max-w-sm text-sm leading-7 text-white/60">
+            <p className="max-w-sm text-base leading-relaxed text-white/75">
               L'excellence du protocole et l'art de recevoir. Nous transformons vos visions en réalités mémorables à Lubumbashi et au-delà.
             </p>
           </div>

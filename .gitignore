@@ -30,6 +30,14 @@ api/**/*.js
 api/**/*.cjs
 .tmp-*
 
-# Capacitor (générer via npm run cap:sync)
-android/
+# Capacitor Android project is versioned for Play Store builds.
+android/.gradle/
+android/local.properties
+android/**/build/
+android/keystore.properties
+*.jks
+android/**/*.jks
+*.keystore
+android/**/*.keystore
+android/app/google-services.json
 ios/
