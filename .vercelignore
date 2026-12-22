@@ -1,0 +1,9 @@
+.git/
+.vercel/
+android/
+dist/
+node_modules/
+*.aab
+*.apk
+*.jks
+*.keystore
