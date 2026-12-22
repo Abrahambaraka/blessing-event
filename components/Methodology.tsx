@@ -3,10 +3,10 @@ import React from 'react';
 
 const Methodology: React.FC = () => {
   const steps = [
-    { name: "L'Écoute", desc: "Analyse profonde de vos attentes et de votre budget." },
-    { name: "La Conception", desc: "Présentation d'un concept visuel et d'un devis détaillé." },
-    { name: "La Réalisation", desc: "Mise en place technique et répétitions protocolaires." },
-    { name: "Le Suivi", desc: "Présence de nos superviseurs jusqu'au départ du dernier invité." }
+    { name: "L'Écoute", desc: "Analyse de vos objectifs, de votre culture, du nombre d’invités et de votre budget." },
+    { name: "La Conception", desc: "Concept créatif, devis détaillé et maquette 3D selon la formule retenue." },
+    { name: "La Réalisation", desc: "Coordination des prestataires, installation technique et répétitions protocolaires." },
+    { name: "Le Suivi", desc: "Présence de nos superviseurs sur le terrain jusqu’au départ du dernier invité." }
   ];
 
   return (

@@ -6,6 +6,7 @@ export interface Service {
   description: string;
   image: string;
   icon: string;
+  details?: string[];
 }
 
 export interface Value {

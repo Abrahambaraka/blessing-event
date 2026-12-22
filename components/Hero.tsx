@@ -39,8 +39,8 @@ const Hero: React.FC = () => {
           <div className="absolute -right-4 -top-4 h-28 w-28 border-r border-t border-gold/70 sm:-right-6 sm:-top-6 sm:h-40 sm:w-40" />
           <div className="relative h-[310px] overflow-hidden border border-white/10 sm:h-[440px] lg:h-[520px]">
             <img
-              src="/decoration-scenographie.jpg"
-              alt="Décor élégant d'un événement Blessing Event"
+              src="/hero-uniform.jpg"
+              alt="Équipe Blessing Event en service d'accueil"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />

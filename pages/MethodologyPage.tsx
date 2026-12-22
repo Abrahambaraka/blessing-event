@@ -7,26 +7,26 @@ const MethodologyPage: React.FC = () => {
     {
       title: "Phase d'Écoute & Audit",
       icon: Search,
-      desc: "Nous commençons par une immersion totale dans votre vision. Analyse du cahier des charges, définition des objectifs stratégiques et évaluation du budget.",
-      details: ["Briefing initial", "Cadrage budgétaire", "Étude de faisabilité"]
+      desc: "Nous prenons le temps de comprendre votre vision, vos objectifs, votre culture, le nombre d’invités, le lieu et votre enveloppe budgétaire.",
+      details: ["Briefing initial", "Objectifs & invités", "Cadrage budgétaire"]
     },
     {
       title: "Conception & Design",
       icon: PenTool,
-      desc: "Notre bureau de création élabore un concept unique. Nous vous présentons des moodboards, des plans 2D/3D et une proposition financière détaillée.",
-      details: ["Moodboard créatif", "Simulation spatiale", "Devis poste par poste"]
+      desc: "Nous élaborons un concept créatif et une offre détaillée. Selon le projet et la formule retenue, nous préparons une maquette 3D avant validation.",
+      details: ["Concept créatif", "Maquette 3D selon formule", "Devis détaillé"]
     },
     {
       title: "Coordination & Mise en Scène",
       icon: PlayCircle,
-      desc: "L'ingénierie prend vie. Nous orchestrons les prestataires, gérons la logistique et effectuons les répétitions protocolaires pour une fluidité absolue.",
-      details: ["Rétroplanning précis", "Briefing équipes", "Répétitions VIP"]
+      desc: "Après validation du projet, nous coordonnons les prestataires, les supports, le montage et les répétitions protocolaires.",
+      details: ["Rétroplanning", "Coordination prestataires", "Installation & répétitions"]
     },
     {
       title: "Supervision & Reporting",
       icon: ClipboardCheck,
-      desc: "Le jour J, nos directeurs de production assurent une surveillance 360°. Après l'événement, nous fournissons un bilan complet de satisfaction.",
-      details: ["Contrôle qualité direct", "Gestion des imprévus", "Débriefing post-event"]
+      desc: "Nos superviseurs sont présents sur le terrain et veillent au bon déroulement de l’événement jusqu’au départ du dernier invité.",
+      details: ["Supervision sur site", "Gestion des imprévus", "Clôture de l’événement"]
     }
   ];
 

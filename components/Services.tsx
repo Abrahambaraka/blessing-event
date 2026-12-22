@@ -13,7 +13,7 @@ const Services: React.FC = () => {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 md:gap-7">
-          {SERVICES.map((service, index) => {
+          {SERVICES.slice(0, 6).map((service, index) => {
             const Icon = ICON_MAP[service.icon];
             return (
               <div 
@@ -26,7 +26,8 @@ const Services: React.FC = () => {
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="w-full h-full object-cover hover-zoom-img"
+                      className="h-full w-full object-cover hover-zoom-img"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/45 to-transparent transition-custom" />
                   </div>

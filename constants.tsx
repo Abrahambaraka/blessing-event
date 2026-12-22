@@ -1,56 +1,117 @@
 
 import React from 'react';
-import { ShieldCheck, Star, Clock, Lightbulb, Users, Heart, Utensils, Palette, Smartphone, Flower2 } from 'lucide-react';
+import { ShieldCheck, Star, Clock, Lightbulb, Users, Heart, Utensils, Palette, Smartphone, Flower2, Building2, Handshake } from 'lucide-react';
 import { Service, Value } from './types';
 
 export const SERVICES: Service[] = [
   {
-    id: 'protocol',
-    title: 'Pôle Accueil & Protocole',
-    subtitle: 'Le premier sourire, la première impression.',
-    description: 'Nos hôtesses et agents de protocole sont des ambassadeurs formés aux codes de la haute étiquette : accueil personnalisé, service VIP, placement stratégique et gestion de sécurité discrète.',
-    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800',
-    icon: 'Users'
+    id: 'private-events',
+    title: 'Événements privés & célébrations',
+    subtitle: "Les grandes étapes de la vie, mises en scène avec soin.",
+    description: 'Mariages, cérémonies, fêtes familiales et soirées privées : nous imaginons une célébration qui vous ressemble, coordonnons les prestataires et veillons au respect de vos traditions.',
+    image: '/service-private-events.jpeg',
+    icon: 'Heart',
+    details: ['Mariages & cérémonies', 'Célébrations familiales et anniversaires', 'Soirées privées et thématiques']
   },
   {
-    id: 'weddings',
-    title: 'Cérémonies & Mariages',
-    subtitle: "Orchestrer l'inoubliable.",
-    description: "Nous devenons le chef d'orchestre de vos émotions : rétroplanning précis, coordination du Jour J, et respect des rites propres à chaque culture ou religion.",
-    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800',
-    icon: 'Heart'
+    id: 'protocol',
+    title: 'Accueil, protocole & service en salle',
+    subtitle: 'Le premier sourire, la première impression.',
+    description: 'Des hôtesses, agents de protocole, serveurs et maîtres d’hôtel assurent un accueil personnalisé, l’orientation des invités, le placement VIP et un service fluide et discret.',
+    image: '/service-protocol.jpeg',
+    icon: 'Users',
+    details: ['Hôtesses & agents de protocole', 'Accueil personnalisé et placement VIP', 'Serveurs & maîtres d’hôtel']
+  },
+  {
+    id: 'corporate',
+    title: 'Événements corporate & institutionnels',
+    subtitle: 'Votre image de marque en scène.',
+    description: 'Lancements de produits, galas, sommets et conférences : nous coordonnons votre événement de la conception à la supervision, en accord avec votre image de marque.',
+    image: '/service-corporate.jpeg',
+    icon: 'Building2',
+    details: ['Lancements de produits, galas, sommets & dîners d’affaires', 'Protocole VIP et coordination institutionnelle', 'Branding, signalétique et supports événementiels', 'Invitations imprimées ou animées, RSVP et accès par QR code']
   },
   {
     id: 'catering',
     title: 'Service Traiteur & Gastronomie',
     subtitle: "Une signature gustative d'exception.",
-    description: 'Cocktails dînatoires créatifs, dîners de Gala servis à la cloche, et sélection exclusive de produits frais pour éveiller les sens.',
-    image: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800',
-    icon: 'Utensils'
+    description: 'Menus adaptés à votre réception, buffets et service à table : nous coordonnons la proposition culinaire, la mise en place et le rythme du service selon votre événement.',
+    image: '/service-catering.jpeg',
+    icon: 'Utensils',
+    details: ['Menus et buffets adaptés à l’événement', 'Coordination des équipes de cuisine', 'Mise en place et service en salle']
   },
   {
     id: 'decoration',
     title: 'Décoration & Scénographie',
     subtitle: "Sublimer l'espace.",
     description: "Nous ne décorons pas une salle, nous créons une atmosphère. Grâce à notre bureau de design, nous concevons des univers visuels cohérents (bohème, royal, minimaliste).",
-    image: '/decoration-scenographie.jpg',
-    icon: 'Palette'
+    image: '/service-decoration.jpeg',
+    icon: 'Palette',
+    details: ['Direction artistique et ambiance visuelle', 'Décors, mobilier et art de la table', 'Scénographie adaptée au lieu']
   },
   {
-    id: 'digital',
-    title: 'Digital & Invitations',
-    subtitle: "L'innovation au service de l'émotion.",
-    description: 'Invitations animées, gestion RSVP en temps réel, et accès par QR Code pour un accueil fluide et sécurisé.',
-    image: '/branding-blessing.png',
-    icon: 'Smartphone'
+    id: 'service-poles',
+    title: 'Nos 12 pôles de services',
+    subtitle: 'Une équipe, des expertises complémentaires.',
+    description: 'Les pôles sont réunis autour de votre événement et mobilisés selon le format retenu.',
+    image: '/service-poles.jpeg',
+    icon: 'Users',
+    details: [
+      'Conception & projection 3D : maquettes de salle, chapiteau ou scène',
+      'Direction artistique & scénographie : espaces, décors et éclairage',
+      'Branding & signalétique : arches, totems et habillage',
+      'Planning & coordination : rétroplanning et prestataires',
+      'Accueil & protocole : orientation et invités VIP',
+      'Uniformes & adaptabilité thématique',
+      'Service de table & salle : dressage et service',
+      'Traiteur & gastronomie : menus et buffets',
+      'Médias & captation : photo et vidéo',
+      'Communication & diffusion : visuels et relais',
+      'Logistique & montage/démontage',
+      'Supervision & clôture : contrôle qualité et suivi'
+    ]
   },
   {
-    id: 'funeral',
-    title: 'Protocole Funéraire',
-    subtitle: 'Honorer la mémoire avec dignité.',
-    description: 'Organisation complète de cérémonies funéraires avec respect des traditions : coordination logistique, protocole de deuil, aménagement floral et accompagnement des familles dans ces moments sensibles.',
-    image: '/equipe-protocole.png',
-    icon: 'Flower2'
+    id: 'event-packages',
+    title: 'Nos formules : Bronze, Diamond & Gold',
+    subtitle: 'Une offre adaptée à votre événement.',
+    description: 'Les formules sont un point de départ. Le contenu final est précisé dans votre proposition selon vos besoins et le format de l’événement.',
+    image: '/service-uniforms.jpg',
+    icon: 'Star',
+    details: [
+      'Bronze : planning, coordination, accueil, service en salle et supervision',
+      'Diamond : conception 3D, scénographie, branding, coordination, protocole, service en salle, traiteur et médias',
+      'Gold : planning, protocole, service en salle, traiteur, médias, communication et supervision'
+    ]
+  },
+  {
+    id: 'annual-partnerships',
+    title: 'Partenariats & éditions annuelles',
+    subtitle: 'Un accompagnement dans la durée.',
+    description: 'Nous accompagnons les entreprises, institutions, églises, ONG et organisateurs de festivals pour leurs événements récurrents.',
+    image: '/service-partnerships.jpeg',
+    icon: 'Handshake',
+    details: [
+      'Contrats-cadres, interlocuteur dédié et tarifs préférentiels négociés',
+      'Priorité de réservation sur les dates clés et facturation consolidée selon accord',
+      'Co-production de festivals : scénographie, sponsors, billetterie QR et protocole VIP',
+      'Réseau de lieux et prestataires : salles, traiteurs, sonorisation et impression',
+      'Suivi cohérent d’une édition à la suivante'
+    ]
+  },
+  {
+    id: 'booking-process',
+    title: 'Comment réserver avec nous ?',
+    subtitle: 'Un parcours simple et transparent.',
+    description: 'Partagez votre projet et nous vous accompagnons de la première discussion jusqu’à la coordination du Jour J.',
+    image: '/service-hospitality.png',
+    icon: 'Smartphone',
+    details: [
+      '1. Premier contact & briefing : type d’événement, date, lieu et nombre d’invités',
+      '2. Proposition & devis : offre structurée selon vos besoins',
+      '3. Contractualisation : contrat ou bon de commande, puis acompte pour confirmer la date',
+      '4. Production & coordination : validation des supports, coordination des prestataires et supervision'
+    ]
   }
 ];
 
@@ -91,5 +152,7 @@ export const ICON_MAP: Record<string, any> = {
   Utensils,
   Palette,
   Smartphone,
-  Flower2
+  Flower2,
+  Building2,
+  Handshake
 };
