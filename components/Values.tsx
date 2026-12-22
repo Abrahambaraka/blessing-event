@@ -24,7 +24,7 @@ const Values: React.FC = () => {
                   <Icon size={24} strokeWidth={1.6} />
                 </div>
                 <h3 className="mb-3 font-serif text-xl text-navy md:text-2xl">{val.title}</h3>
-                <p className="text-sm leading-6 text-slate-600">{val.description}</p>
+                <p className="text-base leading-relaxed text-slate-700">{val.description}</p>
               </div>
             );
           })}

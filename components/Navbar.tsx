@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -12,7 +11,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -24,24 +23,24 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
   ];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 border-b border-navy/5 bg-white/95 backdrop-blur-md transition-all duration-300 ${isScrolled ? 'py-2 shadow-lg' : 'py-3 md:py-4'}`}>
-      <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-        <a href="#home" className="flex items-center shrink-0">
+    <nav className="site-header relative sticky top-0 z-50 w-full border-b border-navy/10 bg-white/95 shadow-sm backdrop-blur-md">
+      <div className={`nav-inner container mx-auto flex items-center justify-between px-5 transition-all duration-300 md:px-8 ${isScrolled ? 'h-14 shadow-sm md:h-[68px]' : 'h-16 md:h-[76px]'}`}>
+        <a href="#home" className="flex shrink-0 items-center">
           <img
             src="/logo.png?v=4"
             alt="Blessing Event"
-            className="h-12 md:h-14 w-auto max-w-[170px] md:max-w-[190px] object-contain"
+            className="h-10 w-auto max-w-[170px] object-contain md:h-12 md:max-w-[190px]"
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-8 md:flex">
           <div className="flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
-                className={`relative py-3 text-[11px] font-bold tracking-[0.16em] transition-custom uppercase ${
-                  currentPage === link.id ? 'text-gold' : 'text-navy hover:text-gold'
+                className={`relative py-3 text-[11px] font-bold uppercase tracking-[0.16em] transition-custom ${
+                  currentPage === link.id ? 'text-gold-contrast' : 'text-navy hover:text-gold-contrast'
                 }`}
               >
                 {link.name}
@@ -49,7 +48,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
               </a>
             ))}
           </div>
-          <a href="#contact" className="bg-navy px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-custom hover:bg-gold">
+          <a href="#contact" className="bg-navy px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-custom hover:bg-gold hover:text-navy">
             Demander un devis
           </a>
         </div>
@@ -58,21 +57,26 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
           type="button"
           aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={isMobileMenuOpen}
-          className="md:hidden text-navy"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-controls="mobile-navigation"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:hidden"
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
         </button>
       </div>
 
-      <div className={`md:hidden absolute top-full left-0 w-full border-t border-slate-100 bg-white shadow-xl transition-all duration-300 max-h-[calc(100dvh-4.5rem)] overflow-y-auto ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-        <div className="flex flex-col p-6 space-y-4">
+      <div
+        id="mobile-navigation"
+        aria-hidden={!isMobileMenuOpen}
+        className={`mobile-nav-panel absolute left-0 top-full w-full overflow-y-auto border-t border-slate-100 bg-white shadow-xl transition-all duration-300 md:hidden ${isMobileMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
+      >
+        <div className="flex flex-col gap-2 p-5">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className={`text-sm font-semibold tracking-widest transition-custom uppercase ${
-                currentPage === link.id ? 'text-gold' : 'text-navy'
+              className={`flex min-h-11 items-center rounded-md px-3 text-base font-semibold tracking-wide transition-custom ${
+                currentPage === link.id ? 'text-gold-contrast' : 'text-navy'
               }`}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -81,7 +85,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
           ))}
           <a
             href="#contact"
-            className="mt-2 bg-navy px-5 py-3 text-center text-xs font-bold uppercase tracking-widest text-white"
+            className="mt-2 flex min-h-12 items-center justify-center rounded-md bg-navy px-5 text-sm font-bold uppercase tracking-widest text-white"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Demander un devis

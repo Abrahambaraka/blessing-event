@@ -51,9 +51,9 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col overflow-x-hidden">
+    <div className="app-shell flex min-h-screen flex-col overflow-x-hidden bg-white">
     <Navbar currentPage={page} />
-      <main className="flex-grow pt-0 min-w-0">
+      <main className="safe-area-main min-w-0 flex-grow">
         {renderPage()}
       </main>
     <Footer />

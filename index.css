@@ -3,20 +3,65 @@
   --transition-duration-reveal: 1.2s;
   --color-navy: #0B213F;
   --color-gold: #C5A059;
+  --color-gold-contrast: #806020;
+  --native-status-bar-inset: 0px;
+  --native-navigation-bar-inset: 0px;
 }
 
 html {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
 }
 
 body {
   overflow-x: hidden;
   min-width: 320px;
+  font-size: 16px;
 }
 
 #root {
   overflow-x: hidden;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.capacitor-android {
+  --native-status-bar-inset: 24px;
+  --native-navigation-bar-inset: 48px;
+}
+
+.site-header {
+  padding-top: max(env(safe-area-inset-top, 0px), var(--native-status-bar-inset));
+}
+
+.mobile-nav-panel {
+  max-height: calc(100dvh - 4rem - max(env(safe-area-inset-top, 0px), var(--native-status-bar-inset)));
+}
+
+.safe-area-toast {
+  bottom: calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--native-navigation-bar-inset)));
+}
+
+footer.safe-area-footer {
+  padding-bottom: calc(3rem + max(env(safe-area-inset-bottom, 0px), var(--native-navigation-bar-inset)));
+}
+
+@media (min-width: 768px) {
+  footer.safe-area-footer {
+    padding-bottom: calc(4rem + max(env(safe-area-inset-bottom, 0px), var(--native-navigation-bar-inset)));
+  }
+}
+
+.text-gold-contrast {
+  color: var(--color-gold-contrast);
+}
+
+section[id] {
+  scroll-margin-top: 1rem;
 }
 
 /* --- SCROLL REVEAL --- */
@@ -47,4 +92,51 @@ body {
 
 .hover-zoom-container:hover .hover-zoom-img {
   transform: scale(1.06);
+}
+
+@media (max-width: 767px) {
+  html.capacitor-android {
+    font-size: 13px;
+  }
+
+  html.capacitor-android body {
+    font-size: 14px;
+  }
+
+  html.capacitor-android .container {
+    padding-inline: 1.125rem !important;
+  }
+
+  html.capacitor-android section[class*="py-16"],
+  html.capacitor-android section[class*="py-12"] {
+    padding-block: 2.75rem !important;
+  }
+
+  html.capacitor-android [class*="aspect-"] {
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  html.capacitor-android #home > .container {
+    min-height: auto;
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  html.capacitor-android .nav-inner > a img {
+    height: 2.25rem;
+    max-width: 10rem;
+  }
+
+  html.capacitor-android .nav-inner > button,
+  html.capacitor-android .mobile-nav-panel a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  html.capacitor-android input,
+  html.capacitor-android select,
+  html.capacitor-android textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
 }

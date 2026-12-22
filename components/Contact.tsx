@@ -110,14 +110,14 @@ const Contact: React.FC = () => {
             <div className="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-gold/10 rounded-full -translate-y-16 translate-x-16"></div>
             <div className="relative z-10">
               <h2 className="text-2xl md:text-4xl font-bold mb-4 md:mb-6 font-serif">Contactez L'Excellence</h2>
-              <p className="text-slate-400 mb-8 md:mb-12 text-sm md:text-base">Prêt à marquer les esprits ? Donnez à votre événement la dimension qu'il mérite.</p>
+              <p className="mb-8 text-base leading-relaxed text-white/80 md:mb-12">Prêt à marquer les esprits ? Donnez à votre événement la dimension qu'il mérite.</p>
               
               <div className="space-y-5 md:space-y-8">
                 <div className="flex items-start space-x-3 md:space-x-4">
                   <div className="bg-white/10 p-2 md:p-3 rounded-lg text-gold flex-shrink-0"><MapPin size={20} className="md:w-6 md:h-6" /></div>
                   <div>
                     <p className="text-[10px] md:text-xs uppercase tracking-widest text-gold font-bold mb-1">Bureau</p>
-                    <p className="text-xs md:text-sm">{SITE_CONTACT.address}</p>
+                    <p className="text-base leading-relaxed">{SITE_CONTACT.address}</p>
                   </div>
                 </div>
 
@@ -125,7 +125,7 @@ const Contact: React.FC = () => {
                   <div className="bg-white/10 p-2 md:p-3 rounded-lg text-gold flex-shrink-0"><Phone size={20} className="md:w-6 md:h-6" /></div>
                   <div>
                     <p className="text-[10px] md:text-xs uppercase tracking-widest text-gold font-bold mb-1">Ligne Directe</p>
-                    <a href={SITE_CONTACT.phoneTel} className="text-xs md:text-sm hover:text-gold transition-colors">
+                    <a href={SITE_CONTACT.phoneTel} className="text-base leading-relaxed transition-colors hover:text-gold">
                       {SITE_CONTACT.phone}
                     </a>
                   </div>
@@ -135,7 +135,7 @@ const Contact: React.FC = () => {
                   <div className="bg-white/10 p-2 md:p-3 rounded-lg text-gold flex-shrink-0"><Mail size={20} className="md:w-6 md:h-6" /></div>
                   <div>
                     <p className="text-[10px] md:text-xs uppercase tracking-widest text-gold font-bold mb-1">Email</p>
-                    <a href={`mailto:${SITE_CONTACT.email}`} className="text-xs md:text-sm break-all hover:text-gold transition-colors">
+                    <a href={`mailto:${SITE_CONTACT.email}`} className="break-all text-base leading-relaxed transition-colors hover:text-gold">
                       {SITE_CONTACT.email}
                     </a>
                   </div>
@@ -146,9 +146,9 @@ const Contact: React.FC = () => {
             <div className="mt-8 md:mt-12 relative z-10">
               <p className="text-[10px] md:text-xs uppercase tracking-widest text-gold font-bold mb-3 md:mb-4">Réseaux Sociaux</p>
               <div className="flex space-x-3 md:space-x-4">
-                <a href={SITE_CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="Instagram Blessing Event"><Instagram size={18} className="md:h-5 md:w-5" /></a>
-                <a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="Facebook Blessing Event"><Facebook size={18} className="md:h-5 md:w-5" /></a>
-                <a href={SITE_CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold md:h-10 md:w-10" aria-label="TikTok Blessing Event"><Music2 size={18} className="md:h-5 md:w-5" /></a>
+                <a href={SITE_CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold hover:text-navy md:h-11 md:w-11" aria-label="Instagram Blessing Event"><Instagram size={18} className="md:h-5 md:w-5" /></a>
+                <a href={SITE_CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold hover:text-navy md:h-11 md:w-11" aria-label="Facebook Blessing Event"><Facebook size={18} className="md:h-5 md:w-5" /></a>
+                <a href={SITE_CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-custom hover:bg-gold hover:text-navy md:h-11 md:w-11" aria-label="TikTok Blessing Event"><Music2 size={18} className="md:h-5 md:w-5" /></a>
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@ const Contact: React.FC = () => {
                     id="name"
                     name="name"
                     required
-                    className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom" 
+                    className="min-h-12 w-full border border-slate-200 bg-slate-50 px-3 py-3 text-base outline-none transition-custom focus:ring-2 focus:ring-gold md:px-4"
                     autoComplete="name"
                     placeholder="John Doe" 
                   />
@@ -184,7 +184,7 @@ const Contact: React.FC = () => {
                     id="email"
                     name="email"
                     required
-                    className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom" 
+                    className="min-h-12 w-full border border-slate-200 bg-slate-50 px-3 py-3 text-base outline-none transition-custom focus:ring-2 focus:ring-gold md:px-4"
                     autoComplete="email"
                     placeholder="john@example.com" 
                   />
@@ -196,7 +196,7 @@ const Contact: React.FC = () => {
                   id="eventType"
                   name="eventType"
                   required
-                  className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom"
+                  className="min-h-12 w-full border border-slate-200 bg-slate-50 px-3 py-3 text-base outline-none transition-custom focus:ring-2 focus:ring-gold md:px-4"
                 >
                   {EVENT_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -212,19 +212,19 @@ const Contact: React.FC = () => {
                   name="message"
                   required
                   rows={4} 
-                  className="w-full bg-slate-50 border border-slate-200 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm focus:ring-2 focus:ring-gold outline-none transition-custom" 
+                  className="w-full border border-slate-200 bg-slate-50 px-3 py-3 text-base leading-relaxed outline-none transition-custom focus:ring-2 focus:ring-gold md:px-4"
                   placeholder="Parlez-nous de votre vision..."
                 ></textarea>
               </div>
               
               {submitStatus === 'success' && (
-                <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded text-sm">
+                <div className="rounded border border-green-200 bg-green-50 px-4 py-3 text-base leading-relaxed text-green-800">
                   ✓ Votre demande a été envoyée avec succès ! Nous vous répondrons dans les plus brefs délais.
                 </div>
               )}
               
               {submitStatus === 'error' && (
-                <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded text-sm">
+                <div className="rounded border border-red-200 bg-red-50 px-4 py-3 text-base leading-relaxed text-red-800">
                   ✗ Une erreur s'est produite. Réessayez ou écrivez-nous à{' '}
                   <a href={`mailto:${SITE_CONTACT.email}`} className="underline font-semibold">
                     {SITE_CONTACT.email}
@@ -235,7 +235,7 @@ const Contact: React.FC = () => {
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="w-full py-3 md:py-4 bg-navy text-white font-bold tracking-[0.15em] md:tracking-[0.2em] uppercase text-xs md:text-sm hover:bg-gold transition-custom shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="min-h-12 w-full bg-navy py-3 text-sm font-bold uppercase tracking-[0.15em] text-white shadow-lg transition-custom hover:bg-gold hover:text-navy disabled:cursor-not-allowed disabled:opacity-50 md:py-4 md:text-base md:tracking-[0.2em]"
               >
                 {isSubmitting ? 'Envoi en cours...' : 'Envoyer ma Demande'}
               </button>

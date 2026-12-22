@@ -14,7 +14,7 @@ export default defineConfig(() => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['logo.png', 'protocole-accueil.jpg'],
+        includeAssets: ['logo.png', 'protocole-accueil.jpg', 'icons/favicon.png', 'icons/apple-touch-icon.png'],
         manifest: {
           name: 'Blessing Event',
           short_name: 'Blessing',
@@ -29,13 +29,13 @@ export default defineConfig(() => {
           categories: ['business'],
           icons: [
             {
-              src: '/logo.png',
+              src: '/icons/icon-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/logo.png',
+              src: '/icons/icon-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any maskable',

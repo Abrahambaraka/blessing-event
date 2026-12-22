@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { ShieldCheck, Star, Clock, Lightbulb, Users, Heart, Utensils, Palette, Smartphone, Flower2, Building2, Handshake } from 'lucide-react';
+import { Building2, CalendarDays, ClipboardCheck, FileText, Flower2, Handshake, Heart, Lightbulb, MessageCircle, Palette, ShieldCheck, Smartphone, Star, Utensils, Users, Clock } from 'lucide-react';
 import { Service, Value } from './types';
 
 export const SERVICES: Service[] = [
@@ -77,12 +77,7 @@ export const SERVICES: Service[] = [
     subtitle: 'Une offre adaptée à votre événement.',
     description: 'Les formules sont un point de départ. Le contenu final est précisé dans votre proposition selon vos besoins et le format de l’événement.',
     image: '/service-uniforms.jpg',
-    icon: 'Star',
-    details: [
-      'Bronze : planning, coordination, accueil, service en salle et supervision',
-      'Diamond : conception 3D, scénographie, branding, coordination, protocole, service en salle, traiteur et médias',
-      'Gold : planning, protocole, service en salle, traiteur, médias, communication et supervision'
-    ]
+    icon: 'Star'
   },
   {
     id: 'annual-partnerships',
@@ -105,15 +100,52 @@ export const SERVICES: Service[] = [
     subtitle: 'Un parcours simple et transparent.',
     description: 'Partagez votre projet et nous vous accompagnons de la première discussion jusqu’à la coordination du Jour J.',
     image: '/service-hospitality.png',
-    icon: 'Smartphone',
-    details: [
-      '1. Premier contact & briefing : type d’événement, date, lieu et nombre d’invités',
-      '2. Proposition & devis : offre structurée selon vos besoins',
-      '3. Contractualisation : contrat ou bon de commande, puis acompte pour confirmer la date',
-      '4. Production & coordination : validation des supports, coordination des prestataires et supervision'
-    ]
+    icon: 'Smartphone'
   }
 ];
+
+export const EVENT_PACKAGES = [
+  {
+    name: 'Bronze',
+    features: ['Planning', 'Coordination', 'Accueil', 'Service en salle', 'Supervision']
+  },
+  {
+    name: 'Diamond',
+    featured: true,
+    features: ['Conception 3D', 'Scénographie & branding', 'Coordination & protocole', 'Service en salle', 'Traiteur & médias']
+  },
+  {
+    name: 'Gold',
+    features: ['Planning', 'Protocole', 'Service en salle', 'Traiteur & médias', 'Communication & supervision']
+  }
+] as const;
+
+export const BOOKING_STEPS = [
+  {
+    number: '01',
+    title: 'Premier contact & briefing',
+    description: 'Partagez le type d’événement, la date, le lieu et le nombre d’invités.',
+    icon: MessageCircle
+  },
+  {
+    number: '02',
+    title: 'Proposition & devis',
+    description: 'Nous préparons une offre structurée selon votre projet et vos besoins.',
+    icon: FileText
+  },
+  {
+    number: '03',
+    title: 'Contractualisation',
+    description: 'Le contrat ou bon de commande, puis l’acompte, confirment la date.',
+    icon: ClipboardCheck
+  },
+  {
+    number: '04',
+    title: 'Production & coordination',
+    description: 'Nous validons les supports, coordonnons les prestataires et supervisons le Jour J.',
+    icon: CalendarDays
+  }
+] as const;
 
 export const VALUES: Value[] = [
   {
