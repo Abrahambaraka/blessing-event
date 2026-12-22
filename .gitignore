@@ -40,4 +40,3 @@ android/**/*.jks
 *.keystore
 android/**/*.keystore
 android/app/google-services.json
-ios/

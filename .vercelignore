@@ -1,6 +1,7 @@
 .git/
 .vercel/
 android/
+ios/
 dist/
 node_modules/
 *.aab
